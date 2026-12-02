@@ -63,18 +63,6 @@ export function StillWorkPage() {
         ))}
       </WorkGrid>
 
-      {/* Clients — links to past clients' social profiles */}
-      <div className={styles.sectionDivider}>
-        <div className={styles.sectionRow}>
-          <div className={styles.sectionLine} />
-          <span className={styles.sectionLabel}>Clients</span>
-        </div>
-        <p className={styles.sectionIntro}>
-          See more of the social content I've created on my past clients' pages.
-        </p>
-      </div>
-      <ClientLinks />
-
       {/* Skills */}
       <div className={styles.sectionDivider}>
         <div className={styles.sectionRow}>
@@ -100,6 +88,18 @@ export function StillWorkPage() {
           </div>
         </div>
       </div>
+
+      {/* Clients — links to past clients' social profiles */}
+      <div className={styles.sectionDivider}>
+        <div className={styles.sectionRow}>
+          <div className={styles.sectionLine} />
+          <span className={styles.sectionLabel}>Clients</span>
+        </div>
+        <p className={styles.sectionIntro}>
+          See more of the social content I've created on my past clients' pages.
+        </p>
+      </div>
+      <ClientLinks />
 
       {lightboxImages && (
         <ImageLightbox
