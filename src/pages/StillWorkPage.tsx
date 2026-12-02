@@ -5,6 +5,7 @@ import { HeroBlock } from '../components/HeroBlock/HeroBlock';
 import { WorkGrid } from '../components/WorkGrid/WorkGrid';
 import { WorkCard } from '../components/WorkCard/WorkCard';
 import { ImageLightbox, LightboxImage } from '../components/ImageLightbox/ImageLightbox';
+import { ClientLinks } from '../components/ClientLinks/ClientLinks';
 import styles from './StillWorkPage.module.css';
 
 const stillProjects = projects.filter(p => p.category === 'still');
@@ -43,7 +44,7 @@ export function StillWorkPage() {
       return;
     }
     const src = project.imageUrl ?? project.thumbnailUrl;
-    setLightboxImages([{ src, alt: project.title }]);
+    if (src) setLightboxImages([{ src, alt: project.title }]);
   };
 
   return (
@@ -87,6 +88,18 @@ export function StillWorkPage() {
           </div>
         </div>
       </div>
+
+      {/* Clients — links to past clients' social profiles */}
+      <div className={styles.sectionDivider}>
+        <div className={styles.sectionRow}>
+          <div className={styles.sectionLine} />
+          <span className={styles.sectionLabel}>Clients</span>
+        </div>
+        <p className={styles.sectionIntro}>
+          See more of the social content I've created on my past clients' pages.
+        </p>
+      </div>
+      <ClientLinks />
 
       {lightboxImages && (
         <ImageLightbox

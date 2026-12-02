@@ -39,7 +39,8 @@ export function ImageLightbox({ images, initialIndex = 0, onClose }: Props) {
     };
   }, [onClose, prev, next, multiple]);
 
-  const current = images[index];
+  const current = images[index] ?? images[0];
+  if (!current) return null;
 
   return (
     <div
