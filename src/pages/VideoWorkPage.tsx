@@ -7,7 +7,7 @@ import { WorkCard } from '../components/WorkCard/WorkCard';
 import styles from './VideoWorkPage.module.css';
 
 const videoProjects = projects.filter(p => p.category === 'video');
-const [reelProject, ...otherProjects] = videoProjects;
+const [reelProject, ...otherProjects] = videoProjects as [typeof videoProjects[number] | undefined, ...typeof videoProjects];
 
 const skills = [
   {
@@ -38,11 +38,13 @@ export function VideoWorkPage() {
           <div className={styles.showreelLine} />
           <span className={styles.showreelLabel}>Showreel</span>
         </div>
-        <WorkCard
-          title={reelProject.title}
-          thumbnailUrl={reelProject.thumbnailUrl}
-          onClick={() => navigate(`/video/${reelProject.id}`)}
-        />
+        {reelProject && (
+          <WorkCard
+            title={reelProject.title}
+            thumbnailUrl={reelProject.thumbnailUrl}
+            onClick={() => navigate(`/video/${reelProject.id}`)}
+          />
+        )}
       </div>
 
       {/* Full Cases — 2-column grid */}

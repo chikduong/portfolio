@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { projects } from '../../data/projects';
 import { Header } from '../../components/Header/Header';
+import { SafeImage } from '../../components/SafeImage/SafeImage';
 import styles from './VideoDetailPage.module.css';
 
 function toWatchUrl(embedUrl: string): string {
@@ -53,14 +54,14 @@ export function VideoDetailPage() {
           style={isShort ? { maxWidth: '360px', margin: '0 auto 24px' } : { marginBottom: '24px' }}
         >
           <a
-            href={watchUrl ?? '#'}
+            href={watchUrl ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.poster}
             style={{ aspectRatio: project.videoAspectRatio ?? '16/9' }}
             aria-label={`Watch ${project.title} on YouTube`}
           >
-            <img
+            <SafeImage
               src={project.thumbnailUrl}
               alt={project.title}
               className={styles.posterImage}
@@ -94,10 +95,11 @@ export function VideoDetailPage() {
           <div className={styles.videoNav}>
             {prevProject ? (
               <Link to={`/video/${prevProject.id}`} className={styles.navCard}>
-                <img
+                <SafeImage
                   src={prevProject.thumbnailUrl}
                   alt={prevProject.title}
                   className={styles.navThumb}
+                  loading="lazy"
                 />
                 <span className={styles.navDir}>← Previous</span>
                 <span className={styles.navTitle}>{prevProject.title}</span>
@@ -106,10 +108,11 @@ export function VideoDetailPage() {
 
             {nextProject ? (
               <Link to={`/video/${nextProject.id}`} className={`${styles.navCard} ${styles.navCardRight}`}>
-                <img
+                <SafeImage
                   src={nextProject.thumbnailUrl}
                   alt={nextProject.title}
                   className={styles.navThumb}
+                  loading="lazy"
                 />
                 <span className={styles.navDir}>Next →</span>
                 <span className={styles.navTitle}>{nextProject.title}</span>

@@ -21,6 +21,13 @@
   white-space: nowrap;
 }
 
+.sectionIntro {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: -8px 0 12px;
+}
+
 .sectionLine {
   width: clamp(50px, 8vw, 120px);
   height: 1px;
